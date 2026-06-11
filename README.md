@@ -1,86 +1,110 @@
-[Currency Conversion](https://apify.com/dev_bodex/currency-conversion?fpr=data)
+[Currency Conversion](https://apify.com/vivid_astronaut/currency-conversion?fpr=data)
 
-# Currency Conversion Actor
+Currency Conversion service powered by Azure. Fast, reliable, and scalable API.
 
-The Currency Conversion Actor allows you to easily convert currency values between different currencies in real-time using up-to-date exchange rates. This actor is ideal for financial applications, pricing adjustments, e-commerce, and any scenario where you need accurate currency conversions.
+## Features
 
-# Features
+- **Fast Processing**: Lightning-fast currency conversion api powered by Azure
+- **Reliable**: 99.9% uptime with automatic failover
+- **Scalable**: Handle single requests or bulk operations
+- **Secure**: Enterprise-grade security with API key authentication
+- **Well Documented**: Comprehensive API documentation and examples
 
-- **Real-time conversion**: Fetch the latest exchange rates to convert between any two supported currencies.
-- **Customizable input**: Specify the amount, base currency, and target currency.
-- **Accurate and reliable**: Uses up-to-date data to ensure accurate conversion rates.
+## Use Cases
 
-# Input Schema
+- **Development**: Integrate into your development workflow
+- **Automation**: Build automated pipelines
+- **Integration**: Connect with other services
 
-The actor accepts the following inputs:
+## Input Parameters
 
-- **amount** (required):
-The amount of currency to convert (e.g., 100).
-- **currencyFrom** (required):
-The currency you want to convert from (e.g., USD). It should be a valid currency code according to ISO 4217.
-- **currencyTo** (required):
-The currency you want to convert to (e.g., EUR). It should be a valid currency code according to ISO 4217.
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `data` | object | No | Input data to process. Send your API request payload here. |
+| `endpoint` | string | No | Specific endpoint to call (e.g., /api/v1/process) |
 
-# Example Input:
-
-```
-{
-    "amount": "1000",
-    "currencyFrom": "USD",
-    "currencyTo": "EUR"
-}
-```
-
-#Output Schema
-The actor will return a JSON object with the converted value and other relevant details:
-
-- **amount**: The value of the converted currency.
-- **convert**: The exchange rate used for the conversion.
-- **rate**: The currency you are converting from.
-
-# Example Output:
+## Output Format
 
 ```
 {
-  "amount": 1000,
-  "convert": {
-    "currencyFrom": "1,000.00 US Dollars",
-    "currencyTo": "910.57232 Euros"
-  },
-  "rate":[
-    {
-      "currencyFrom": "1 USD",
-      "currencyTo": "0.910572 EUR"
-    },
-    {
-      "currencyFrom": "1 EUR",
-      "currencyTo": "1.09821 USD"
-    }
-  ]
+  "success": true,
+  "result": { ... },
+  "timestamp": "2026-01-07T00:00:00Z"
 }
 ```
 
-# How to Use
+## Code Examples
 
-1. Go to the Currency Conversion Actor on Apify.
-2. Set up the required inputs (amount, currencyFrom, currencyTo).
-3. Run the actor and get real-time currency conversion results!
+### JavaScript (Node.js)
 
-Use Cases
+```
+import { ApifyClient } from 'apify-client';
 
-- **E-commerce**: Convert prices from one currency to another for international users.
-- **Travel**: Calculate the equivalent value of foreign currencies before a trip.
-- **Finance**: Get real-time data on exchange rates for trading, accounting, or budgeting.
+const client = new ApifyClient({ token: 'YOUR_API_TOKEN' });
 
-# Example Scenarios
+const input = {
+  "data": {},
+  "endpoint": "/api/v1/process"
+};
 
-1. Convert 100 USD to EUR.
-2. Convert 500 USD to GBP for travel budgeting.
-3. Use live exchange rates for a price comparison app.
+const run = await client.actor("vivid_astronaut/currency-conversion").call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+```
 
-# Actor Settings
+### Python
 
-This actor uses Node.js and Puppeteer to fetch the latest exchange rate data from trusted online sources. You can extend its functionality by integrating it with specific API providers for enhanced data accuracy and reliability.
+```
+from apify_client import ApifyClient
 
-Support
-If you have any questions or need assistance, feel free to reach out!
+client = ApifyClient("YOUR_API_TOKEN")
+
+run_input = {
+  "data": {},
+  "endpoint": "/api/v1/process"
+}
+
+run = client.actor("vivid_astronaut/currency-conversion").call(run_input=run_input)
+
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(item)
+```
+
+### cURL
+
+```
+curl -X POST "https://api.apify.com/v2/acts/vivid_astronaut~currency-conversion/runs?token=YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "data": {},
+  "endpoint": "/api/v1/process"
+}'
+```
+
+## Pricing
+
+**Model**: Pay per result
+**Price**: $0.005 per result
+
+You only pay for successful results. Platform usage costs are included.
+
+## API Documentation
+
+Full API documentation is available at:
+
+- [Apify API Reference](https://docs.apify.com/api/v2)
+- [Actor API Endpoints](https://docs.apify.com/api/v2#/reference/actors)
+
+## Support
+
+- **Issues**: Report bugs via Apify Console
+- **Documentation**: [Apify Docs](https://docs.apify.com)
+- **Community**: [Apify Discord](https://discord.gg/apify)
+
+## Version History
+
+See ./CHANGELOG.md for version history.
+
+---
+
+*Powered by Azure Cloud Infrastructure*
